@@ -10,12 +10,12 @@
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
-            <a href="../sujets/index.html">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -26,7 +26,7 @@
         <h1>Sujets de veille</h1>
         <p class="subtitle">Les sujets proposés par l'équipe pédagogique.</p>
     </div>
-    <a class="btn" href="../sujets/create.html">+ Ajouter un sujet</a>
+    <a class="btn" href="../sujets/create.php">+ Ajouter un sujet</a>
 </div>
 
 <!-- Message de succès -->
@@ -54,7 +54,7 @@
                 <td><span class="badge badge-green">Facile</span></td>
                 <td>Karim Alaoui</td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../sujets/edit.html?id=1">Modifier</a>
+                    <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=1">Modifier</a>
                     <form method="post" action="#">
                         <input type="hidden" name="id" value="1">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
@@ -67,7 +67,7 @@
                 <td><span class="badge badge-amber">Moyen</span></td>
                 <td>Nadia Chraibi</td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../sujets/edit.html?id=2">Modifier</a>
+                    <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=2">Modifier</a>
                     <form method="post" action="#">
                         <input type="hidden" name="id" value="2">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
