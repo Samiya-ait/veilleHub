@@ -1,3 +1,8 @@
+<?php
+require 'config/database.php';
+$apprenants=$pdo->query('SELECT COUNT(*) FROM apprenants')->fetchColumn();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -31,7 +36,7 @@
 <!-- Chiffres clés -->
 <section class="kpis">
     <div class="kpi">
-        <div class="kpi-value">18</div>
+        <div class="kpi-value"><?= $apprenants ?></div>
         <div class="kpi-label">Apprenants</div>
     </div>
     <div class="kpi">
