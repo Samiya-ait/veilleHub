@@ -84,7 +84,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     <form class="form" method="post" action="" novalidate>
         <div>
             <label for="titre">Titre</label>
-            <input type="text" id="titre" name="titre" value="" placeholder="Ex. Docker pour les débutants">
+            <input type="text" id="titre" name="titre" value="<?= htmlspecialchars($titre) ?>" placeholder="Ex. Docker pour les débutants">
         </div>
 
         <div class="form-row">
@@ -92,20 +92,68 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
                 <label for="categorie">Catégorie</label>
                 <select id="categorie" name="category">
                     <option value="">— Choisir —</option>
-                    <option value="front">Frontend</option>
-                    <option value="back">Backend</option>
-                    <option value="bdd">Base de données</option>
-                    <option value="outils">Outils</option>
-                    <option value="soft_skills">Soft skills</option>
+                    <option value="front"
+                    <?php
+                    if ($category==='front'){
+                        echo ('selected');
+                    }
+                    ?>
+                    >Frontend</option>
+                    <option value="back"
+                    <?php
+                    if ($category==='back'){
+                        echo ('selected');
+                    }
+                    ?>
+                    >Backend</option>
+                    <option value="bdd"
+                    <?php
+                    if ($category==='bdd'){
+                        echo ('selected');
+                    }
+                    ?>
+                    >Base de données</option>
+                    <option value="outils"
+                    <?php
+                    if ($category==='outils'){
+                        echo ('selected');
+                    }
+                    ?>
+                    >Outils</option>
+                    <option value="soft_skills"
+                    <?php
+                    if ($category==='soft_skills'){
+                        echo ('selected');
+                    }
+                    ?>
+                    >Soft skills</option>
                 </select>
             </div>
             <div>
                 <label for="difficulte">Difficulté</label>
                 <select id="difficulte" name="difficulty">
                     <option value="">— Choisir —</option>
-                    <option value="1">1 · Facile</option>
-                    <option value="2">2 · Moyen</option>
-                    <option value="3">3 · Difficile</option>
+                    <option value="1"
+                    <?php
+                    if ($difficulty==="1"){
+                        echo ('selected');
+                    }
+                    ?>
+                    >1 · Facile</option>
+                    <option value="2"
+                    <?php
+                    if ($difficulty==="2"){
+                        echo ('selected');
+                    }
+                    ?>
+                    >2 · Moyen</option>
+                    <option value="3"
+                    <?php
+                    if ($difficulty==="3"){
+                        echo ('selected');
+                    }
+                    ?>
+                    >3 · Difficile</option>
                 </select>
             </div>
         </div>
@@ -115,14 +163,20 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
             <select id="formateur_id" name="formateur_id">
                 <option value="">— Choisir un formateur —</option>
                 <?php foreach($formateurs as $fr) :?>
-                <option value="1"><?= htmlspecialchars( $fr['fullName']) ?></option>
+                <option value="<?= $fr['id']?>"
+                <?php
+                    if ($formateur_id==$fr['id']){
+                        echo ('selected');
+                    }
+                    ?>
+                ><?= htmlspecialchars( $fr['fullName']) ?></option>
                 <?php endforeach ?>
             </select>
         </div>
 
         <div>
             <label for="description">Description <span class="hint">(facultatif)</span></label>
-            <textarea id="description" name="description" placeholder="Ce que la veille doit couvrir…"></textarea>
+            <textarea id="description" name="description" placeholder="Ce que la veille doit couvrir…"><?= htmlspecialchars($description) ?></textarea>
         </div>
 
         <div class="form-actions">
