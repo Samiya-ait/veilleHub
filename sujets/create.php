@@ -1,3 +1,45 @@
+<?php
+require '../config/database.php';
+$formateurs=$pdo->query('SELECT CONCAT(prenom," " ,nom)AS fullName,id FROM formateurs')->fetchAll();
+$formateurs_ids=array_column($formateurs,'id');
+$titre='';
+$category='';
+$difficulty='';
+$description='';
+$formateur_id='';
+$errors=[];
+
+$categories=['front','back','bdd','outils','soft_skills'];
+$difficulties=[1,2,3];
+
+if($_SERVER['REQUEST_METHOD']==='POST'){
+    $titre=trim($_POST['titre']);
+    $category=$_POST['category'];
+    $difficulty=$_POST['difficulty'];
+    $formateur_id=(int)$_POST['formateur_id'];
+    $description=$_POST['description'];
+
+    if($titre===''){
+        $errors[]='saisez le titre';
+    }
+    if(!in_array($category,$categories)){
+        $errors[]='choisez une catégorie';
+    }
+    if(!in_array($difficulty,$difficulties)){
+        $errors[]='choisez une difficultée';
+    }
+    if (!in_array($formateur_id,$formateurs_ids)){
+        $errors[]='choisez un formateur';
+    }
+    if(count($errors)===0){
+        $pdo->exec("INSERT INTO sujets (titre,category,difficulty,description,formateur_id) 
+        VALUES ('$titre','$category','$difficulty','$description','$formateur_id')");
+    }
+    
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -48,7 +90,7 @@
         <div class="form-row">
             <div>
                 <label for="categorie">Catégorie</label>
-                <select id="categorie" name="categorie">
+                <select id="categorie" name="category">
                     <option value="">— Choisir —</option>
                     <option value="front">Frontend</option>
                     <option value="back">Backend</option>
@@ -59,7 +101,7 @@
             </div>
             <div>
                 <label for="difficulte">Difficulté</label>
-                <select id="difficulte" name="difficulte">
+                <select id="difficulte" name="difficulty">
                     <option value="">— Choisir —</option>
                     <option value="1">1 · Facile</option>
                     <option value="2">2 · Moyen</option>
@@ -72,8 +114,9 @@
             <label for="formateur_id">Proposé par</label>
             <select id="formateur_id" name="formateur_id">
                 <option value="">— Choisir un formateur —</option>
-                <option value="1">Karim Alaoui</option>
-                <option value="2">Nadia Chraibi</option>
+                <?php foreach($formateurs as $fr) :?>
+                <option value="1"><?= htmlspecialchars( $fr['fullName']) ?></option>
+                <?php endforeach ?>
             </select>
         </div>
 
