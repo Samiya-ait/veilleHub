@@ -8,5 +8,5 @@ $pdo=new PDO($dsn,'root','root',[
     PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC
 ]);
 }catch(PDOException $e){
- die('connexion impossible' .$e->getMessage());
+die('connexion impossible' .$e->getMessage());
 }
