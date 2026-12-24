@@ -71,13 +71,18 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     <a class="btn btn-light" href="../sujets/index.php">← Retour à la liste</a>
 </div>
 
+
+<?php if (count($errors)!==0):?>
 <!-- Message d'erreur -->
 <div class="alert alert-error">
-    Merci de corriger les erreurs suivantes :
+    <?= ' Merci de corriger les erreurs suivantes :'?>
     <ul>
-        <li>Le titre est obligatoire.</li>
+        <?php foreach($errors as $err): ?>
+        <li> <?=  $err ?> </li>
+        <?php endforeach ?>
     </ul>
 </div>
+<?php endif ?>
 
 <!-- Formulaire -->
 <section class="card">
