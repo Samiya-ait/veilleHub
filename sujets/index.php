@@ -39,8 +39,9 @@ $difficulty=[1=>'facile',2=>'moyenne',3=>'difficile'];
 </div>
 
 <!-- Message de succès -->
-<div class="alert alert-success">Le sujet a bien été enregistré.</div>
-
+<?php if (isset($_GET['message']) && $_GET['message'] === 'ajout'): ?>
+<div class="alert alert-success"><?= 'Le sujet a bien été enregistré.' ?></div>
+<?php endif ?>
 <!-- Message d'erreur -->
 <div class="alert alert-error">Ce sujet a déjà été présenté : il ne peut pas être supprimé.</div>
 

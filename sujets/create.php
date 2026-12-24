@@ -34,6 +34,8 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     if(count($errors)===0){
         $pdo->exec("INSERT INTO sujets (titre,category,difficulty,description,formateur_id) 
         VALUES ('$titre','$category','$difficulty','$description','$formateur_id')");
+        header('Location: index.php?message=ajout'); 
+        exit;
     }
     
 }
