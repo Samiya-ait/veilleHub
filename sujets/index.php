@@ -1,6 +1,6 @@
 <?php
 require '../config/database.php';
-$sujets=$pdo->query('SELECT  s.titre,s.category,s.difficulty,CONCAT(f.nom," ",f.prenom) AS fullName 
+$sujets=$pdo->query('SELECT  s.id,s.titre,s.category,s.difficulty,CONCAT(f.nom," ",f.prenom) AS fullName 
 FROM sujets s JOIN  formateurs f 
 ON f.id=s.formateur_id ORDER BY created_at ')->fetchAll();
 $category=['back' => 'back-end','front'=>'front-end','bdd'=>'base de données','outils'=>'Outils','soft_skills'=>'Soft Skills'];
@@ -65,9 +65,9 @@ $difficulty=[1=>'facile',2=>'moyenne',3=>'difficile'];
                 <td><span class="badge badge-green"><?=htmlspecialchars($difficulty[ $suj['difficulty']])?></span></td>
                 <td><?= htmlspecialchars($suj['fullName']) ?></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=1">Modifier</a>
+                    <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=<?= $suj['id'] ?>">Modifier</a>
                     <form method="post" action="#">
-                        <input type="hidden" name="id" value="1">
+                        <input type="hidden" name="id" value="<?= $suj['id'] ?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
                     </form>
                 </td>
