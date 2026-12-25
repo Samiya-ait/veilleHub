@@ -43,8 +43,13 @@ $difficulty=[1=>'facile',2=>'moyenne',3=>'difficile'];
 <div class="alert alert-success"><?= 'Le sujet a bien été enregistré.' ?></div>
 <?php endif ?>
 <!-- Message d'erreur -->
-<div class="alert alert-error">Ce sujet a déjà été présenté : il ne peut pas être supprimé.</div>
-
+<?php if (isset($_GET['error']) && $_GET['error'] === 'suppression'): ?>
+<div class="alert alert-error"><?='Ce sujet a déjà été présenté : il ne peut pas être supprimé.'?></div>
+<?php endif ?>
+<!-- Message de suppression -->
+<?php if (isset($_GET['message']) && $_GET['message'] === 'suppression'): ?>
+<div class="alert alert-success"><?= 'Le sujet est supprimé.' ?></div>
+<?php endif ?>
 <!-- Tableau des sujets -->
 <section class="card table-wrap">
     <table>
@@ -66,9 +71,9 @@ $difficulty=[1=>'facile',2=>'moyenne',3=>'difficile'];
                 <td><?= htmlspecialchars($suj['fullName']) ?></td>
                 <td class="actions">
                     <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=<?= $suj['id'] ?>">Modifier</a>
-                    <form method="post" action="#">
+                    <form method="post" action="delete.php">
                         <input type="hidden" name="id" value="<?= $suj['id'] ?>">
-                        <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+                        <button class="btn btn-danger btn-sm" type="submit" >Supprimer</button>
                     </form>
                 </td>
             </tr>
