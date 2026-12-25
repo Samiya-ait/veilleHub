@@ -2,9 +2,15 @@
 require '../config/database.php';
 $sujets=$pdo->query('SELECT  s.id,s.titre,s.category,s.difficulty,CONCAT(f.nom," ",f.prenom) AS fullName 
 FROM sujets s JOIN  formateurs f 
-ON f.id=s.formateur_id ORDER BY created_at ')->fetchAll();
+ON f.id=s.formateur_id ORDER BY s.created_at ')->fetchAll();
 $category=['back' => 'back-end','front'=>'front-end','bdd'=>'base de données','outils'=>'Outils','soft_skills'=>'Soft Skills'];
+
 $difficulty=[1=>'facile',2=>'moyenne',3=>'difficile'];
+$difficultyColor = [
+    1 => 'badge-green',
+    2 => 'badge-orange',
+    3 => 'badge-red'
+];
 ?>
 
 <!DOCTYPE html>
@@ -67,7 +73,7 @@ $difficulty=[1=>'facile',2=>'moyenne',3=>'difficile'];
             <tr>
                 <td><?=htmlspecialchars( $suj['titre']) ?></td>
                 <td><span class="badge"><?= $category[$suj['category'] ]?></span></td>
-                <td><span class="badge badge-green"><?=htmlspecialchars($difficulty[ $suj['difficulty']])?></span></td>
+                <td><span class="badge <?= $difficultyColor[$suj['difficulty']] ?>"><?=htmlspecialchars($difficulty[ $suj['difficulty']])?></span></td>
                 <td><?= htmlspecialchars($suj['fullName']) ?></td>
                 <td class="actions">
                     <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=<?= $suj['id'] ?>">Modifier</a>
